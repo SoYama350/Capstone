@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection — authenticated users only
+    match /users/{userId} {
+      // Anyone authenticated can read profiles (needed for username uniqueness checks)
+      allow read: if request.auth != null;
+
+      // Users can only create their own profile document
+      allow create: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && request.resource.data.keys().hasAll(['uid', 'username', 'usernameLower', 'email', 'emailLower', 'createdAt', 'lastLogin', 'photoURL', 'role'])
+        && request.resource.data.role == 'user'
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+
+      // Users can only update their own profile (limited fields)
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid', 'role', 'createdAt'])
+        && !('password' in request.resource.data)
+        && !('passwordHash' in request.resource.data);
+
+      allow delete: if false;
+    }
+  }
+}
