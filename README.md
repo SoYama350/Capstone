@@ -83,6 +83,15 @@ Capstone round-2 asked for *production-feeling frontend,* not another tutorial l
 
 
 
+## 📸 Screenshots
+
+| | |
+|---|---|
+| **Auth — Nexus command-line aesthetic** | **Dashboard & personalization** (needs real Firebase keys — screenshot coming once deployed) |
+| <img src="docs/screenshots/login.png" width="720" alt="NEXUS login screen — dark three.js-backed terminal aesthetic"> | <i>Placeholder — will add after Vercel deploy with live Firebase env</i> |
+
+*Shot from the local build (`npm run dev`), full-res available in `docs/screenshots/`.*
+
 ## Getting started
 
 ```bash
